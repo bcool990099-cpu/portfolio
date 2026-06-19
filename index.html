@@ -3,259 +3,313 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jay K — AI Developer & Builder</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Jay K — Builder</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--navy:#0a192f;--light-navy:#112240;--lightest-navy:#233554;--slate:#8892b0;--light-slate:#a8b2d1;--lightest-slate:#ccd6f6;--white:#e6f1ff;--green:#64ffda;--font-sans:'Inter','Calibre','San Francisco','SF Pro Text',sans-serif;--font-mono:'SF Mono','Fira Code','Fira Mono','Roboto Mono',monospace;--fz-heading:32px;--border-radius:4px}
+:root{--bg:#020617;--surface:#0f172a;--border:#1e293b;--text:#f1f5f9;--text2:#94a3b8;--accent:#38bdf8;--accent2:#818cf8;--green:#4ade80;--orange:#fb923c;--pink:#f472b6;--radius:16px;--font:'Space Grotesk',sans-serif}
 html{scroll-behavior:smooth}
-body{background-color:var(--navy);color:var(--slate);font-family:var(--font-sans);line-height:1.6;counter-reset:section}
-::selection{background-color:rgba(100,255,218,0.2);color:var(--white)}
-a{color:var(--green);text-decoration:none;transition:all 0.25s}
-a:hover{color:var(--white)}
+body{background:var(--bg);color:var(--text);font-family:var(--font);overflow-x:hidden;cursor:default}
 
-/* Mobile Nav */
-.sidebar{display:none;position:fixed;top:0;left:0;width:100%;z-index:100;background:rgba(10,25,47,0.85);backdrop-filter:blur(10px);padding:0 24px;height:70px;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(100,255,218,0.1)}
-.sidebar .logo{font-family:var(--font-mono);font-size:22px;font-weight:700;color:var(--green)}
-.sidebar nav a{font-family:var(--font-mono);font-size:13px;color:var(--lightest-slate);margin-left:24px}
-.sidebar nav a::before{content:"0" counter(item) ".";counter-increment:item;margin-right:5px;color:var(--green);font-size:12px}
-.sidebar nav a:hover{color:var(--green)}
-@media(max-width:768px){.sidebar{display:flex}}
+/* Animated grid background */
+body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;
+background-image:
+linear-gradient(rgba(56,189,248,0.03) 1px,transparent 1px),
+linear-gradient(90deg,rgba(56,189,248,0.03) 1px,transparent 1px);
+background-size:60px 60px;pointer-events:none;z-index:0}
 
-/* Desktop Left Column */
-.left-col{position:fixed;top:0;left:0;bottom:0;width:300px;padding:80px 40px;display:flex;flex-direction:column;justify-content:space-between}
-.left-col h1{font-size:clamp(40px,5vw,56px);font-weight:700;color:var(--lightest-slate);line-height:1.1;margin-bottom:10px}
-.left-col .tagline{font-family:var(--font-mono);font-size:14px;color:var(--green);margin-bottom:20px}
-.left-col .desc{font-size:16px;color:var(--slate);max-width:240px;line-height:1.5;margin-bottom:40px}
-.left-col nav a{display:block;font-family:var(--font-mono);font-size:13px;color:var(--slate);padding:10px 0;transition:all 0.25s}
-.left-col nav a::before{content:"0" counter(item) ".";counter-increment:item;margin-right:8px;color:var(--green);font-size:12px}
-.left-col nav a:hover{color:var(--green);padding-left:10px}
-.social-links{display:flex;gap:16px;margin-top:20px}
-.social-links a{color:var(--slate);font-size:20px;transition:all 0.25s}
-.social-links a:hover{color:var(--green);transform:translateY(-3px)}
+/* Floating orbs */
+.orb{position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0;
+animation:orbFloat 20s ease-in-out infinite}
+.orb1{width:400px;height:400px;background:rgba(56,189,248,0.08);top:-100px;right:-100px;animation-delay:0s}
+.orb2{width:350px;height:350px;background:rgba(129,140,248,0.06);bottom:-100px;left:-100px;animation-delay:-7s}
+.orb3{width:300px;height:300px;background:rgba(74,222,128,0.05);top:50%;left:50%;animation-delay:-14s}
+@keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-30px) scale(1.1)}66%{transform:translate(-20px,20px) scale(0.9)}}
 
-/* Main */
-.main{position:relative;margin-left:300px;padding:0 80px;max-width:900px}
-section{padding:80px 0}
-.section-title{display:flex;align-items:center;margin-bottom:40px;font-size:var(--fz-heading);font-weight:600;color:var(--lightest-slate)}
-.section-title::after{content:'';display:block;width:300px;height:1px;margin-left:20px;background:var(--lightest-navy)}
-.numbered{font-family:var(--font-mono);font-size:clamp(16px,3vw,20px);color:var(--green);margin-right:10px}
+/* Nav */
+nav{position:fixed;top:24px;left:50%;transform:translateX(-50%);z-index:100;
+background:rgba(2,6,23,0.7);backdrop-filter:blur(16px);border:1px solid var(--border);
+border-radius:100px;padding:8px 24px;display:flex;align-items:center;gap:32px}
+nav .logo{font-weight:700;font-size:18px;color:var(--accent);letter-spacing:-0.5px}
+nav a{color:var(--text2);text-decoration:none;font-size:14px;font-weight:500;transition:all 0.2s}
+nav a:hover{color:var(--text)}
+nav .cta{padding:6px 16px;background:var(--accent);color:#020617!important;border-radius:100px;font-weight:600;font-size:13px}
+nav .cta:hover{background:#7dd3fc;transform:scale(1.05)}
+
+section{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:120px 24px}
 
 /* Hero */
-.hero{display:flex;flex-direction:column;justify-content:center;min-height:100vh;padding-top:0}
-.big{font-size:clamp(40px,8vw,72px);font-weight:700;color:var(--lightest-slate);line-height:1.1;margin:10px 0}
-.big2{font-size:clamp(30px,6vw,56px);font-weight:700;color:var(--slate);line-height:1.1;margin-bottom:20px}
-.hero p{font-size:18px;color:var(--slate);max-width:540px;margin-bottom:40px;line-height:1.7}
-.btn{display:inline-block;padding:16px 28px;border:1px solid var(--green);border-radius:var(--border-radius);color:var(--green);font-family:var(--font-mono);font-size:14px;cursor:pointer;transition:all 0.25s;background:transparent;margin-right:16px;margin-bottom:8px}
-.btn:hover{background:rgba(100,255,218,0.1)}
-.greeting{font-family:var(--font-mono);font-size:16px;color:var(--green);margin-bottom:20px}
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:80px}
+.hero-content{max-width:700px}
+.hero .chip{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:100px;
+font-size:13px;font-weight:500;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.15);
+color:var(--accent);margin-bottom:24px}
+.hero h1{font-size:clamp(44px,7vw,72px);font-weight:700;line-height:1.05;margin-bottom:16px;letter-spacing:-0.02em}
+.hero h1 .grad{background:linear-gradient(135deg,var(--accent),var(--accent2),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.typewriter{font-size:clamp(20px,3vw,28px);color:var(--text2);font-weight:400;margin-bottom:24px;min-height:1.2em}
+.typewriter .cursor{animation:blink 0.8s infinite;color:var(--accent)}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.hero p{font-size:17px;color:var(--text2);line-height:1.7;max-width:540px;margin-bottom:36px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{padding:14px 32px;border-radius:100px;border:none;font-family:var(--font);font-size:15px;font-weight:600;cursor:pointer;transition:all 0.3s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-primary{background:var(--accent);color:#020617}
+.btn-primary:hover{box-shadow:0 8px 30px rgba(56,189,248,0.25);transform:translateY(-2px)}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--text)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+
+/* Stats bar */
+.stats-bar{display:flex;gap:40px;margin-top:48px;padding-top:32px;border-top:1px solid var(--border)}
+.stat-item .num{font-size:28px;font-weight:700;color:var(--text)}
+.stat-item .num span{color:var(--accent)}
+.stat-item .lb{font-size:13px;color:var(--text2);margin-top:4px}
+
+/* Section headers */
+.sec-header{display:flex;align-items:center;gap:16px;margin-bottom:48px}
+.sec-header .num{font-size:14px;font-weight:600;color:var(--accent);font-family:var(--font);letter-spacing:2px}
+.sec-header h2{font-size:32px;font-weight:700;color:var(--text)}
+.sec-header .line{flex:1;height:1px;background:var(--border);max-width:200px}
 
 /* About */
-.about-inner{display:grid;grid-template-columns:3fr 2fr;gap:50px}
-.about-text p{margin-bottom:16px;font-size:16px;color:var(--slate)}
-.skills-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;list-style:none;margin-top:12px;padding:0}
-.skills-list li{font-family:var(--font-mono);font-size:13px;color:var(--slate);position:relative;padding-left:20px}
-.skills-list li::before{content:'▹';position:absolute;left:0;color:var(--green)}
-.avatar-box{width:280px;height:280px;border-radius:8px;background:var(--light-navy);border:2px solid var(--green);display:flex;align-items:center;justify-content:center;font-size:80px;color:var(--green);position:relative;overflow:hidden}
-.avatar-box span{opacity:0.8}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.about-text p{color:var(--text2);font-size:16px;line-height:1.8;margin-bottom:16px}
+.about-text strong{color:var(--text)}
+.skills-cloud{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.skills-cloud span{padding:6px 14px;border-radius:100px;font-size:13px;font-weight:500;
+background:rgba(56,189,248,0.06);border:1px solid rgba(56,189,248,0.1);color:var(--accent);transition:all 0.2s}
+.skills-cloud span:hover{background:rgba(56,189,248,0.12);transform:translateY(-2px)}
+.avatar-frame{width:320px;height:320px;border-radius:20px;
+background:linear-gradient(135deg,var(--accent),var(--accent2));padding:2px;position:relative}
+.avatar-frame .inner{width:100%;height:100%;border-radius:18px;background:var(--surface);
+display:flex;align-items:center;justify-content:center;font-size:80px;font-weight:700;color:var(--accent);
+overflow:hidden;position:relative}
+.avatar-frame .inner::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;
+background:conic-gradient(transparent,rgba(56,189,248,0.1),transparent,rgba(56,189,248,0.1),transparent);animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 
-/* Jobs */
-.job{margin-bottom:40px;display:grid;grid-template-columns:120px 1fr;gap:20px}
-.job-date{font-family:var(--font-mono);font-size:13px;color:var(--slate);padding-top:2px}
-.job-title{font-size:20px;font-weight:600;color:var(--lightest-slate);margin-bottom:4px}
-.job-company{color:var(--green)}
-.job-desc{font-size:15px;color:var(--slate);margin-bottom:12px;line-height:1.6}
-.job-tech{display:flex;flex-wrap:wrap;gap:8px}
-.job-tech span{padding:3px 10px;border-radius:12px;font-size:11px;background:rgba(100,255,218,0.08);color:var(--green);font-family:var(--font-mono)}
+/* Work */
+.work-grid{display:grid;gap:16px}
+.work-card{display:grid;grid-template-columns:130px 1fr;gap:24px;padding:24px;
+background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);transition:all 0.3s}
+.work-card:hover{border-color:rgba(56,189,248,0.2);transform:translateX(4px)}
+.work-card .date{font-size:13px;color:var(--text2);font-weight:500;padding-top:2px}
+.work-card .title{font-size:17px;font-weight:600;color:var(--text);margin-bottom:6px}
+.work-card .title .company{color:var(--accent)}
+.work-card p{font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:12px}
+.work-card .tags{display:flex;flex-wrap:wrap;gap:6px}
+.work-card .tags span{padding:2px 10px;border-radius:100px;font-size:11px;font-weight:500;
+background:rgba(56,189,248,0.06);color:var(--accent)}
 
 /* Projects */
-.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
-.project-card{background:var(--light-navy);border-radius:var(--border-radius);padding:28px 24px;transition:all 0.25s;cursor:default}
-.project-card:hover{transform:translateY(-6px);box-shadow:0 10px 30px -15px rgba(2,12,27,0.7)}
-.project-card .folder{color:var(--green);font-size:32px;margin-bottom:16px}
-.project-card h3{font-size:18px;color:var(--lightest-slate);margin-bottom:8px}
-.project-card:hover h3{color:var(--green)}
-.project-card p{font-size:14px;color:var(--slate);line-height:1.6;margin-bottom:16px}
-.project-card .tech-list{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.project-card .tech-list span{font-family:var(--font-mono);font-size:12px;color:var(--slate)}
-.project-card .links a{color:var(--lightest-slate);font-size:18px;transition:color 0.25s}
-.project-card .links a:hover{color:var(--green)}
+.projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.project-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+padding:28px;transition:all 0.4s;position:relative;overflow:hidden;cursor:default}
+.project-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+background:linear-gradient(90deg,var(--accent),var(--accent2));opacity:0;transition:opacity 0.3s}
+.project-card:hover::before{opacity:1}
+.project-card:hover{transform:translateY(-6px);border-color:rgba(56,189,248,0.2);box-shadow:0 20px 40px rgba(0,0,0,0.3)}
+.project-card .icon{font-size:28px;margin-bottom:14px}
+.project-card h3{font-size:18px;font-weight:600;margin-bottom:8px;color:var(--text)}
+.project-card:hover h3{color:var(--accent)}
+.project-card p{font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:16px}
+.project-card .tech{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.project-card .tech span{padding:2px 10px;border-radius:100px;font-size:11px;font-weight:500;
+background:var(--bg);color:var(--text2)}
+.project-card .links{display:flex;gap:12px}
+.project-card .links a{color:var(--text2);font-size:14px;font-weight:500;text-decoration:none;display:flex;align-items:center;gap:4px}
+.project-card .links a:hover{color:var(--accent)}
 
 /* Contact */
-.contact-section{text-align:center;max-width:600px;margin:0 auto;padding:80px 0}
-.contact-section .big-num{font-family:var(--font-mono);font-size:16px;color:var(--green);margin-bottom:16px}
-.contact-section h2{font-size:clamp(40px,5vw,52px);color:var(--lightest-slate);margin-bottom:16px}
-.contact-section p{font-size:16px;color:var(--slate);margin-bottom:40px;line-height:1.6}
+.contact-block{text-align:center;padding:80px 0}
+.contact-block .big{font-size:clamp(28px,4vw,44px);font-weight:700;color:var(--text);margin-bottom:12px}
+.contact-block p{color:var(--text2);max-width:480px;margin:0 auto 32px;font-size:16px;line-height:1.7}
+.contact-block .email-btn{display:inline-flex;align-items:center;gap:10px;padding:16px 36px;
+border-radius:100px;background:var(--accent);color:#020617;font-family:var(--font);font-size:16px;
+font-weight:600;text-decoration:none;transition:all 0.3s}
+.contact-block .email-btn:hover{box-shadow:0 8px 30px rgba(56,189,248,0.25);transform:translateY(-2px)}
 
-footer{padding:20px 0;text-align:center;font-family:var(--font-mono);font-size:12px;color:var(--slate)}
+/* Footer */
+footer{text-align:center;padding:32px;border-top:1px solid var(--border);position:relative;z-index:1}
+footer p{font-size:13px;color:var(--text2)}
 
-@media(max-width:1024px){
-.left-col{display:none}.main{margin-left:0;padding:0 40px}.sidebar{display:flex}
-.about-inner{grid-template-columns:1fr}.job{grid-template-columns:1fr;gap:8px}
-.section-title::after{width:100px}
-}
 @media(max-width:768px){
-.main{padding:0 24px}.big{font-size:36px}.big2{font-size:28px}
+nav{gap:12px;padding:8px 16px;top:16px;width:90%}
+nav a{font-size:12px}
+nav .cta{padding:4px 12px;font-size:11px}
+.hero h1{font-size:36px}
+.about-grid{grid-template-columns:1fr}
+.avatar-frame{width:220px;height:220px;margin:0 auto}
+.avatar-frame .inner{font-size:50px}
+.work-card{grid-template-columns:1fr;gap:8px}
 .projects-grid{grid-template-columns:1fr}
+.stats-bar{flex-wrap:wrap;gap:20px}
 }
 </style>
 </head>
 <body>
 
-<div class="sidebar">
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<nav>
 <div class="logo">JK</div>
-<nav><a href="#about">About</a><a href="#experience">Work</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
-</div>
-
-<div class="left-col">
-<div>
-<h1>Jay K.</h1>
-<div class="tagline">AI Developer & Builder</div>
-<div class="desc">I build AI-powered platforms and web experiences. From predictive models to pixel-perfect interfaces.</div>
-<nav><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
-</div>
-<div class="social-links">
-<a href="https://github.com/bcool990099-cpu" target="_blank" title="GitHub">🐙</a>
-<a href="#" title="Twitter">𝕏</a>
-<a href="#" title="LinkedIn">💼</a>
-</div>
-</div>
-
-<div class="main">
+<a href="#work">Work</a>
+<a href="#projects">Projects</a>
+<a href="#about">About</a>
+<a href="#contact" class="cta">Let's Talk</a>
+</nav>
 
 <section class="hero">
-<div class="greeting">Hi, my name is</div>
-<div class="big">Jay K.</div>
-<div class="big2">I build things for the web.</div>
-<p>I'm an AI developer specializing in modern web apps, AI-powered platforms, and predictive analytics. Currently focused on building autonomous agents and financial astrology research at CosmicAlpha.</p>
-<div>
-<a href="#projects" class="btn">Check my work →</a>
-<a href="#contact" class="btn">Get in touch</a>
+<div class="hero-content">
+<div class="chip">✦ Available for projects</div>
+<h1>Building the <span class="grad">future</span><br>one line at a time</h1>
+<div class="typewriter">AI Developer · Platform Builder · CosmicAlpha<span class="cursor">|</span></div>
+<p>I craft AI-powered platforms, interactive experiences, and predictive tools. From autonomous agents to financial astrology — I ship what I build.</p>
+<div class="hero-btns">
+<a href="#projects" class="btn btn-primary">View Projects →</a>
+<a href="#contact" class="btn btn-outline">Contact Me</a>
 </div>
-</section>
-
-<section id="about">
-<h2 class="section-title"><span class="numbered">01.</span> About Me</h2>
-<div class="about-inner">
-<div class="about-text">
-<p>I'm a developer who builds end-to-end products — from AI-powered SaaS dashboards and interactive games to financial research platforms. I work with modern web technologies and AI to create things that actually ship.</p>
-<p>My current focus is <strong>CosmicAlpha</strong>, a research platform combining financial market data with Vedic astrology for predictive analytics. I also build autonomous AI agents that code, deploy, and manage web projects.</p>
-<p>Technologies I work with:</p>
-<ul class="skills-list">
-<li>JavaScript (ES6+)</li>
-<li>Python</li>
-<li>React</li>
-<li>Canvas API</li>
-<li>Node.js</li>
-<li>Git & GitHub</li>
-<li>AI/ML</li>
-<li>Data Analysis</li>
-</ul>
-</div>
-<div style="display:flex;justify-content:center;align-items:center;">
-<div class="avatar-box"><span>JK</span></div>
+<div class="stats-bar">
+<div class="stat-item"><div class="num">15<span>+</span></div><div class="lb">Projects Shipped</div></div>
+<div class="stat-item"><div class="num">4</div><div class="lb">Active Platforms</div></div>
+<div class="stat-item"><div class="num">100<span>%</span></div><div class="lb">Ship Rate</div></div>
 </div>
 </div>
 </section>
 
-<section id="experience">
-<h2 class="section-title"><span class="numbered">02.</span> Where I've Worked</h2>
-<div class="job">
-<div class="job-date">2026 — Present</div>
+<section id="work">
+<div class="sec-header"><span class="num">01</span><h2>Experience</h2><div class="line"></div></div>
+<div class="work-grid">
+<div class="work-card">
+<div class="date">2026 — Now</div>
 <div>
-<div class="job-title">Founder · <span class="job-company">CosmicAlpha</span></div>
-<div class="job-desc">Building an AI-powered platform combining financial market data with Vedic astrology for predictive analytics. Designing data pipelines, ML models, and interactive dashboards.</div>
-<div class="job-tech"><span>Python</span><span>Data Science</span><span>APIs</span><span>Astrology</span></div>
+<div class="title">Founder · <span class="company">CosmicAlpha</span></div>
+<p>AI-powered financial astrology research platform. Building predictive models combining market data with Vedic astronomy. Python pipelines, ML, data enrichment.</p>
+<div class="tags"><span>Python</span><span>Data Science</span><span>ML</span><span>Astrology</span></div>
 </div>
 </div>
-<div class="job">
-<div class="job-date">2026 — Present</div>
+<div class="work-card">
+<div class="date">2026 — Now</div>
 <div>
-<div class="job-title">AI Developer · <span class="job-company">Hermes Agent</span></div>
-<div class="job-desc">Building autonomous AI agents that code, deploy websites, generate content, and orchestrate multi-agent workflows. Full-stack development with GitHub API automation.</div>
-<div class="job-tech"><span>JavaScript</span><span>Python</span><span>AI Agents</span><span>GitHub API</span></div>
+<div class="title">AI Developer · <span class="company">Hermes Agent</span></div>
+<p>Autonomous AI agents that code, deploy websites, generate content, and orchestrate workflows. Full-stack with GitHub API automation and real-time rendering.</p>
+<div class="tags"><span>JavaScript</span><span>Python</span><span>AI Agents</span><span>GitHub API</span></div>
 </div>
 </div>
-<div class="job">
-<div class="job-date">2026</div>
+<div class="work-card">
+<div class="date">2026</div>
 <div>
-<div class="job-title">Freelance Developer</div>
-<div class="job-desc">Built enterprise SaaS dashboards, interactive games, AI content platforms, and professional client websites. Shipped production-ready code for multiple projects.</div>
-<div class="job-tech"><span>React</span><span>Canvas API</span><span>HTML/CSS</span><span>REST APIs</span></div>
+<div class="title">Freelance Developer</div>
+<p>Enterprise SaaS dashboards, interactive games, AI content platforms, and client websites. Production-ready code shipped for multiple projects.</p>
+<div class="tags"><span>React</span><span>Canvas API</span><span>HTML/CSS</span><span>Node.js</span></div>
+</div>
 </div>
 </div>
 </section>
 
 <section id="projects">
-<h2 class="section-title"><span class="numbered">03.</span> Some Things I've Built</h2>
+<div class="sec-header"><span class="num">02</span><h2>Projects</h2><div class="line"></div></div>
 <div class="projects-grid">
 <div class="project-card">
-<div class="folder">📊</div>
+<div class="icon">📊</div>
 <h3>SynthAI Platform</h3>
-<p>Enterprise AI content platform with real-time analytics, multi-tier pricing, and AI content generation. Full SaaS dashboard.</p>
-<div class="tech-list"><span>React</span><span>Chart.js</span><span>CSS3</span></div>
-<div class="links"><a href="https://bcool990099-cpu.github.io/ai-platform-pro/" target="_blank" title="Live Demo">↗</a></div>
+<p>Enterprise AI content platform with real-time analytics, multi-tier pricing, and AI content generation. Full SaaS dashboard with data visualizations.</p>
+<div class="tech"><span>HTML/CSS</span><span>Chart.js</span><span>JavaScript</span></div>
+<div class="links"><a href="https://bcool990099-cpu.github.io/ai-platform-pro/" target="_blank">Live Demo ↗</a></div>
 </div>
 <div class="project-card">
-<div class="folder">🎮</div>
+<div class="icon">🎮</div>
 <h3>Neon Runner</h3>
-<p>Endless runner mobile game built with JavaScript Canvas API. Touch controls, progressive difficulty, local high scores, neon effects.</p>
-<div class="tech-list"><span>Canvas API</span><span>JavaScript</span><span>Mobile</span></div>
-<div class="links"><a href="https://bcool990099-cpu.github.io/neon-runner/" target="_blank" title="Play Now">↗</a></div>
+<p>Endless runner mobile game built with JavaScript Canvas API. Touch controls, progressive difficulty, local high scores, neon visual effects.</p>
+<div class="tech"><span>Canvas API</span><span>JavaScript</span><span>Mobile</span></div>
+<div class="links"><a href="https://bcool990099-cpu.github.io/neon-runner/" target="_blank">Play Now ↗</a></div>
 </div>
 <div class="project-card">
-<div class="folder">🏢</div>
+<div class="icon">🏢</div>
 <h3>Nexus Portal</h3>
-<p>Enterprise client portal with multi-page architecture, login flow, project management, analytics dashboards, and shared design system.</p>
-<div class="tech-list"><span>HTML5</span><span>CSS3</span><span>Charts</span></div>
-<div class="links"><a href="https://bcool990099-cpu.github.io/nexus-portal/" target="_blank" title="Live Demo">↗</a></div>
+<p>Enterprise client portal with multi-page architecture, login flow, project management, and analytics dashboards with shared design system.</p>
+<div class="tech"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div>
+<div class="links"><a href="https://bcool990099-cpu.github.io/nexus-portal/" target="_blank">Live Demo ↗</a></div>
 </div>
 <div class="project-card">
-<div class="folder">🌐</div>
+<div class="icon">🌐</div>
 <h3>WebPro Agency</h3>
 <p>Professional agency landing page with animated counters, services section, live Canvas demo, and clear sales conversion funnel.</p>
-<div class="tech-list"><span>Responsive</span><span>Canvas</span><span>UX</span></div>
-<div class="links"><a href="https://bcool990099-cpu.github.io/webpro-demo/" target="_blank" title="Live Demo">↗</a></div>
+<div class="tech"><span>Responsive</span><span>Canvas</span><span>UX Design</span></div>
+<div class="links"><a href="https://bcool990099-cpu.github.io/webpro-demo/" target="_blank">Live Demo ↗</a></div>
 </div>
+</div>
+</section>
+
+<section id="about">
+<div class="sec-header"><span class="num">03</span><h2>About</h2><div class="line"></div></div>
+<div class="about-grid">
+<div class="about-text">
+<p>I build end-to-end products — from <strong>AI-powered SaaS dashboards</strong> and <strong>interactive games</strong> to <strong>financial research platforms</strong>. I work with modern web technologies and AI to create things that actually ship.</p>
+<p>My current focus is <strong>CosmicAlpha</strong>, a research platform combining financial market data with Vedic astrology for predictive analytics. I also build autonomous AI agents that code, deploy, and manage web projects end-to-end.</p>
+<div class="skills-cloud">
+<span>JavaScript</span><span>Python</span><span>HTML/CSS</span><span>Canvas API</span>
+<span>React</span><span>Node.js</span><span>Git</span><span>AI/ML</span>
+<span>Data Analysis</span><span>DevOps</span><span>UI/UX</span><span>REST APIs</span>
+</div>
+</div>
+<div class="avatar-frame"><div class="inner"><span>JK</span></div></div>
 </div>
 </section>
 
 <section id="contact">
-<div class="contact-section">
-<div class="big-num">04. What's Next?</div>
-<h2>Get In Touch</h2>
-<p>I'm currently looking for freelance opportunities and interesting projects. Whether you have a question, a project idea, or just want to say hi — my inbox is always open.</p>
-<a href="mailto:jay@cosmicalpha.io" class="btn">Say Hello →</a>
+<div class="contact-block">
+<div class="big">Let's build something</div>
+<p>Available for freelance projects and collaborations. Whether you need a SaaS platform, an interactive experience, or an AI-powered tool — let's talk.</p>
+<a href="mailto:jay@cosmicalpha.io" class="email-btn">✉️ jay@cosmicalpha.io</a>
 </div>
 </section>
 
 <footer>
-<p>Designed & Built by Jay K. Inspired by Brittany Chiang.</p>
+<p>Designed & Built by Jay K. Powered by curiosity.</p>
 </footer>
 
-</div>
-
 <script>
+// Typewriter effect
+const el = document.querySelector('.typewriter');
+const phrases = ['AI Developer · Platform Builder · CosmicAlpha', 'Building the future, one line at a time', 'Autonomous Agents · SaaS · Games'];
+let pi = 0, ci = 0, isDeleting = false;
+function type(){
+const current = phrases[pi];
+if(isDeleting){
+el.innerHTML = current.substring(0, ci-1) + '<span class="cursor">|</span>';
+ci--;
+if(ci === 0){isDeleting = false; pi = (pi + 1) % phrases.length; setTimeout(type, 500); return;}
+setTimeout(type, 40);
+}else{
+el.innerHTML = current.substring(0, ci+1) + '<span class="cursor">|</span>';
+ci++;
+if(ci === current.length){setTimeout(()=>{isDeleting=true;type();},2000);return;}
+setTimeout(type, 60);
+}
+}
+type();
+
+// Scroll reveal
 const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
-        }
-    });
-}, { threshold: 0.1 });
-document.querySelectorAll('section, .project-card, .job').forEach(el => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(24px)';
-    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-    observer.observe(el);
+entries.forEach(e => {
+if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)';}
 });
-const sections = document.querySelectorAll('section');
-const navLinks = document.querySelectorAll('.left-col nav a, .sidebar nav a');
+},{threshold:0.1});
+document.querySelectorAll('.work-card,.project-card,.about-grid,.stat-item,.contact-block').forEach(el => {
+el.style.opacity='0';el.style.transform='translateY(24px)';el.style.transition='all 0.6s ease';
+observer.observe(el);
+});
+
+// Active nav
+const sections = document.querySelectorAll('section[id]');
 window.addEventListener('scroll', () => {
-    let current = '';
-    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 200) current = s.id; });
-    navLinks.forEach(a => { a.style.color = a.getAttribute('href') === '#' + current ? 'var(--green)' : ''; });
+let cur = '';
+sections.forEach(s => {if(window.scrollY >= s.offsetTop - 200) cur = s.id;});
+document.querySelectorAll('nav a:not(.cta)').forEach(a => {
+a.style.color = a.getAttribute('href') === '#' + cur ? 'var(--text)' : '';
+});
 });
 </script>
 </body>
